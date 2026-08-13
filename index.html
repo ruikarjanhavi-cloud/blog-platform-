@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BlogSphere</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+ <div class="logo">BlogSphere</div>
+ <nav>
+  <button onclick="show('home')">Home</button>
+  <button onclick="show('create')" id="createBtn" style="display:none">Create Post</button>
+  <button onclick="show('login')" id="loginBtn">Login</button>
+  <button onclick="logout()" id="logoutBtn" style="display:none">Logout</button>
+ </nav>
+</header>
+
+<main>
+<section id="home" class="page">
+ <div class="hero"><h1>Share your ideas.</h1><p>Write, publish and discuss amazing content.</p></div>
+ <div id="posts" class="posts"></div>
+</section>
+
+<section id="login" class="page hidden">
+ <div class="form card">
+  <h2>Login</h2>
+  <input id="email" placeholder="Email">
+  <input id="password" type="password" placeholder="Password">
+  <button onclick="login()">Login</button><p id="loginMsg"></p>
+  <hr><h2>Register</h2>
+  <input id="name" placeholder="Name">
+  <input id="regEmail" placeholder="Email">
+  <input id="regPassword" type="password" placeholder="Password">
+  <button onclick="register()">Create Account</button><p id="regMsg"></p>
+  <small>Demo: user@example.com / user123<br>Admin: admin@example.com / admin123</small>
+ </div>
+</section>
+
+<section id="create" class="page hidden">
+ <div class="form card"><h2 id="formTitle">Create Post</h2>
+  <input id="title" placeholder="Post title">
+  <input id="image" placeholder="Image URL (optional)">
+  <textarea id="content" placeholder="Write your post..."></textarea>
+  <button onclick="savePost()">Publish</button>
+  <button onclick="cancelEdit()">Cancel</button>
+  <p id="postMsg"></p>
+ </div>
+</section>
+
+<section id="detail" class="page hidden">
+ <button onclick="show('home')">← Back</button>
+ <article id="detailPost" class="card"></article>
+</section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
